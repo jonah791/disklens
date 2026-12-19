@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次运行 gradle build 时 caches 目录重新生成并成功构建。",
+  "references": [
+    "https://docs.gradle.org/current/userguide/directory_layout.html"
+  ],
+  "notes": "Gradle 官方文档：Gradle User Home 默认为 ~/.gradle（Windows 为 C:\\Users\\<USERNAME>\\.gradle），缓存位于其 caches/ 下，通常无需手动管理；可用 GRADLE_USER_HOME 覆盖。",
+  "id": "gradle.caches",
+  "software_id": "gradle",
+  "software_name": "Gradle",
+  "title": "Gradle 依赖与构建缓存（caches）",
+  "resource_type": "构建工具缓存",
+  "purpose": "Gradle 在用户主目录的 caches 下保存已下载依赖、版本化缓存与构建缓存，加速重复构建。",
+  "regenerability": "可重新下载 / 重建：Gradle 会在后续构建中按需重新下载依赖并重建缓存。",
+  "cleanup_impact": "下一次构建需要重新下载依赖并重建缓存，明显变慢；不影响项目源码与已发布产物。Gradle 守护进程可能占用缓存文件，建议先停止守护进程（gradle --stop）。",
+  "recommended_action": "停止 Gradle 守护进程后清理；多数情况下让 Gradle 自行管理缓存即可。",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%USERPROFILE%\\.gradle\\caches"
+  ],
+  "cleanup_method": "quarantine"
+}

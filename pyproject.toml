@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disklens"
+version = "1.0.0"
+description = "DiskLens · 离线、开源的 Windows 磁盘空间管理器（强引擎、薄管理层）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "PySide6-Essentials>=6.7",
+]
+
+[project.scripts]
+disklens = "disklens.cli:main"
+
+[project.gui-scripts]
+disklens-gui = "disklens.ui.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+disklens = ["kb/rules/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

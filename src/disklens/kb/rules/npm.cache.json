@@ -1,0 +1,31 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": [
+    "npm",
+    "cache",
+    "clean",
+    "--force"
+  ],
+  "verify": "再次运行 npm install 时缓存目录重新生成 _cacache。",
+  "references": [
+    "https://docs.npmjs.com/cli/v12/commands/npm-cache",
+    "https://docs.npmjs.com/cli/v12/configuring-npm/folders"
+  ],
+  "notes": "npm 官方文档：Windows 缓存默认位于 %LocalAppData%\\npm-cache；部分旧版或特殊安装可能位于 %AppData%\\npm-cache，或用 npm config get cache 自定义，不在本规则内。",
+  "id": "npm.cache",
+  "software_id": "node-npm",
+  "software_name": "npm（Node.js）",
+  "title": "npm 包缓存",
+  "resource_type": "软件包下载缓存",
+  "purpose": "npm 在 _cacache 内容寻址目录中缓存从注册表下载的包元数据与 tarball，加速后续安装。",
+  "regenerability": "可重新下载（受 npm 注册表可用性影响）。",
+  "cleanup_impact": "后续 npm install 首次需要重新联网下载；不影响 node_modules 中已安装的包与全局安装目录。",
+  "recommended_action": "npm cache clean --force",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\npm-cache"
+  ],
+  "cleanup_method": "native_cli"
+}

@@ -1,0 +1,13 @@
+{
+  "exe": "E:\\alice\\projects\\disklens\\dist\\DiskLens\\disklens-cli.exe",
+  "root": "E:\\",
+  "exit_code": 0,
+  "elapsed_s": 217.04,
+  "peak_ws_mb": 911.8,
+  "avg_ws_mb": 694.8,
+  "samples": 427,
+  "db_bytes": 1293942784,
+  "wal_bytes": 0,
+  "stdout": "{\r\n  \"snapshot_id\": 1,\r\n  \"files\": 2736732,\r\n  \"dirs\": 333693,\r\n  \"logical_bytes\": 840448284252,\r\n  \"unique_bytes\": 816034418658,\r\n  \"errors\": 3,\r\n  \"duration_s\": 216.13790330005577,\r\n  \"status\": \"complete\"\r\n}",
+  "stderr_tail": "ormed\\Operator\\Compact.olean.hash\r已扫描 2716921 文件 · 333079 目录 · 782.0 GB  …Theory\\Function\\SpecialFunctions\\RCLike.ir.hash\r已扫描 2734557 文件 · 333443 目录 · 782.7 GB  …fice.cfg\\modules\\swriter\\ui\\saveashtmldialog.ui\r已扫描 2736732 文件 · 333693 目录 · 782.7 GB  …（yifu）\\88888103\\88888103\\anim\\idle.anim.ab.meta\r\r\n"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新打开 Premiere 项目后媒体正常链接，%APPDATA%\\Adobe\\Common\\Media Cache Files 重新生成缓存文件。",
+  "references": [
+    "https://helpx.adobe.com/cn/premiere/desktop/troubleshooting/media-issues/delete-media-cache-files-manually.html"
+  ],
+  "notes": "Adobe 官方帮助页给出的 Windows 默认缓存父目录为 \\Users\\<用户名>\\AppData\\Roaming\\Adobe\\Common（即 %APPDATA%\\Adobe\\Common），其中包含 Media Cache Files 与 Media Cache 等子目录；本规则只覆盖 Media Cache Files，不含可能含用户设置的其他子目录。",
+  "id": "adobe.media-cache",
+  "software_id": "adobe-premiere",
+  "software_name": "Adobe Premiere Pro 等 Creative Cloud 应用",
+  "title": "Adobe 媒体缓存文件",
+  "resource_type": "媒体缓存",
+  "purpose": "Premiere Pro、After Effects 等应用为导入的媒体生成的 .cfa / .pek 等缓存与媒体缓存数据库，加速回放与波形显示。",
+  "regenerability": "可重新生成：再次打开项目时 Adobe 应用会重新分析媒体并重建缓存（大型项目首次重建需要时间）。",
+  "cleanup_impact": "清理后打开现有项目时媒体需要重新缓存，短期内回放与波形显示变慢；不影响项目文件、原始素材与导出成品。建议在 Adobe 应用完全退出后清理。",
+  "recommended_action": "在 Premiere「首选项 → 媒体缓存」中删除未使用/全部媒体缓存，或退出应用后清理媒体缓存目录。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%APPDATA%\\Adobe\\Common\\Media Cache Files"
+  ],
+  "cleanup_method": "quarantine"
+}

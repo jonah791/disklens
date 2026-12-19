@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新启动 LM Studio 后模型列表与磁盘占用符合预期；需要时能重新下载该模型。",
+  "references": [
+    "https://lmstudio.ai/docs/app/advanced/import-model"
+  ],
+  "notes": "LM Studio 官方文档给出期望的模型目录 ~/.lmstudio/models（Windows 对应 %USERPROFILE%\\.lmstudio\\models）。若在应用设置里改过模型目录则不覆盖。",
+  "id": "lmstudio.models",
+  "software_id": "lm-studio",
+  "software_name": "LM Studio",
+  "title": "LM Studio 模型目录",
+  "resource_type": "AI 模型缓存",
+  "purpose": "LM Studio 下载与导入的本地模型文件（按 publisher/model 目录结构存放）。",
+  "regenerability": "可重新下载 / 重新导入（受来源站点与网络影响；手工导入的本地 GGUF 若已删原件则无法恢复）。",
+  "cleanup_impact": "清理后 LM Studio 中对应模型需重新下载或重新导入；不影响 LM Studio 程序与其他模型。",
+  "recommended_action": "在 LM Studio 内删除不用的模型，或确认模型可从来源重新获取后再清理该目录。",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%USERPROFILE%\\.lmstudio\\models"
+  ],
+  "cleanup_method": "quarantine"
+}

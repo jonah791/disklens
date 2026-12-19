@@ -1,0 +1,14 @@
+# Normalize repository line endings to LF for every text file, independent of
+# the machine's core.autocrlf setting. Keeps the git index and jj working copy
+# in agreement (jj does not perform CRLF conversion).
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.exe binary
+*.dll binary
+*.pyd binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary

@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重启 Chrome 访问网页后 Cache 目录重新生成，页面正常显示。",
+  "references": [
+    "https://chromium.googlesource.com/chromium/src/+/main/docs/user_data_dir.md"
+  ],
+  "notes": "Chromium 官方文档确认用户数据目录默认为 %LOCALAPPDATA%\\Google\\Chrome\\User Data、每个配置文件为其子目录；其中 Cache 子目录是社区实测的常见布局，未被官方文档逐字列出，故 confidence=medium。",
+  "id": "browser.chrome.cache",
+  "software_id": "google-chrome",
+  "software_name": "Google Chrome",
+  "title": "Chrome 浏览器缓存",
+  "resource_type": "浏览器缓存",
+  "purpose": "按浏览器配置文件缓存网页资源，加速重复访问。",
+  "regenerability": "可重新下载：再次访问网站时自动重建。",
+  "cleanup_impact": "后续首次加载网站稍慢；不影响书签、密码、扩展与登录状态。Chrome 运行时会锁定缓存文件，需要先完全退出。",
+  "recommended_action": "在 Chrome「设置 → 隐私和安全 → 删除浏览数据」勾选缓存的图片和文件；或完全退出 Chrome 后清理。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache"
+  ],
+  "cleanup_method": "quarantine"
+}

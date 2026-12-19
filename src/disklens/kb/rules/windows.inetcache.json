@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新打开 IE 或相关应用访问网页时，INetCache 目录重新生成缓存文件。",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/wininet/caching",
+    "https://learn.microsoft.com/ru-ru/answers/questions/2841957/question-2841957"
+  ],
+  "notes": "Microsoft Learn 说明 WinINet 具有内置磁盘缓存；具体目录 %LOCALAPPDATA%\\Microsoft\\Windows\\INetCache 由 Microsoft Q&A 社区答复与系统实测佐证，官方未逐字列出，故 confidence=medium。",
+  "id": "windows.inetcache",
+  "software_id": "windows-wininet",
+  "software_name": "Windows WinINet / 旧版 IE",
+  "title": "WinINet 互联网缓存（INetCache）",
+  "resource_type": "网络缓存",
+  "purpose": "WinINet 为使用它的应用（旧版 IE、部分桌面程序的嵌入式浏览器控件）缓存的网页资源与下载内容。",
+  "regenerability": "可重新下载：再次访问对应网络资源时重建（受网络可用性影响）。",
+  "cleanup_impact": "后续首次加载相关网页或资源时需要重新下载；Cookie 与登录状态通常不在该缓存目录内，不受影响。",
+  "recommended_action": "关闭使用 WinINet 的程序后清理；IE/系统「Internet 选项」的删除浏览历史也可达到同样效果。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Microsoft\\Windows\\INetCache"
+  ],
+  "cleanup_method": "quarantine"
+}

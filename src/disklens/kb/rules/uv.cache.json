@@ -1,0 +1,30 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": [
+    "uv",
+    "cache",
+    "clean"
+  ],
+  "verify": "再次运行 uv 命令时 %LOCALAPPDATA%\\uv\\cache 重新生成缓存内容。",
+  "references": [
+    "https://docs.astral.sh/uv/concepts/cache/",
+    "https://docs.astral.sh/uv/reference/cli/"
+  ],
+  "notes": "uv 官方文档：Windows 默认缓存目录为 %LOCALAPPDATA%\\uv\\cache；uv cache clean 清空全部缓存项。若设置了 UV_CACHE_DIR 或 --cache-dir 则不覆盖。",
+  "id": "uv.cache",
+  "software_id": "astral-uv",
+  "software_name": "uv（Astral）",
+  "title": "uv 依赖缓存",
+  "resource_type": "软件包下载缓存",
+  "purpose": "缓存下载的 wheel、源码分发与解压后的包，加速 uv 的依赖解析与安装。",
+  "regenerability": "可重新下载（受包索引可用性影响）；uv cache clean 可清空缓存并在后续命令中重建。",
+  "cleanup_impact": "后续 uv sync / uv pip install 需要重新下载并解压依赖；不影响已有虚拟环境里已安装的包。清理前应确保没有其他 uv 进程正在使用同一缓存。",
+  "recommended_action": "uv cache clean",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\uv\\cache"
+  ],
+  "cleanup_method": "native_cli"
+}

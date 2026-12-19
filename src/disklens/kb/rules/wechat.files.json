@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "在文件资源管理器进入「文档」可看到对应目录；微信「设置 → 文件管理」中的文件保存路径与之一致。",
+  "references": [
+    "https://consumer.huawei.com/cn/support/content/zh-cn16061661/"
+  ],
+  "notes": "微信 Windows 版默认把聊天记录/文件保存在「文档」下的 WeChat Files（旧版 3.x）或 xwechat_files（4.x）；路径可在微信「设置 → 文件管理」查看，用户可能改到其他磁盘。腾讯官方未提供固定路径文档，来源为厂商支持页与社区实测，confidence=medium。R4 信息类，仅统计不清理。",
+  "id": "wechat.files",
+  "software_id": "wechat",
+  "software_name": "微信（WeChat for Windows）",
+  "title": "微信本地文件与聊天记录目录",
+  "resource_type": "用户数据（即时通讯）",
+  "purpose": "微信桌面版保存聊天记录、接收的文件、图片与视频的本地数据目录（默认位于「文档」下）。",
+  "regenerability": "不可再生：包含聊天记录与接收的文件；删除后只能依赖手机端或备份恢复，未同步/未备份的内容可能永久丢失。",
+  "cleanup_impact": "失去本机聊天记录与已接收文件；可能需要从手机重新同步。属于用户重要数据，本工具只统计占用，不提供清理。",
+  "recommended_action": "不要通过磁盘工具清理。如需瘦身，请在微信「设置 → 存储空间」中管理，或先备份到其他磁盘。",
+  "risk": "R4",
+  "confidence": "medium",
+  "patterns": [
+    "%USERPROFILE%\\Documents\\WeChat Files",
+    "%USERPROFILE%\\Documents\\xwechat_files"
+  ],
+  "cleanup_method": "informational"
+}

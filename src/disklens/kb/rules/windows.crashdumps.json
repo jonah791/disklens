@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "目录可在资源管理器中打开；清理不影响任何程序启动。",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps"
+  ],
+  "notes": "Microsoft Learn：LocalDumps 的 DumpFolder 默认值为 %LOCALAPPDATA%\\CrashDumps。该功能默认未开启，只有配置过本地转储收集后才会产生文件；若管理员改过 DumpFolder，此规则不覆盖新位置。",
+  "id": "windows.crashdumps",
+  "software_id": "windows-error-reporting",
+  "software_name": "Windows 错误报告（WER）",
+  "title": "用户态崩溃转储（CrashDumps）",
+  "resource_type": "崩溃诊断转储",
+  "purpose": "启用本地转储收集后，应用程序崩溃时由 Windows 错误报告写入的用户态内存转储（.dmp），用于事后调试。",
+  "regenerability": "不可再生：转储记录的是某一次已发生的崩溃现场；除非再次复现同类崩溃，否则无法重建。",
+  "cleanup_impact": "删除后无法再分析这些历史崩溃；可释放数 MB 到数 GB（完整转储可能很大）。不影响已安装程序。",
+  "recommended_action": "确认近期没有需要排查的崩溃后清理；若正在排查某应用崩溃，先保留对应的 .dmp。",
+  "risk": "R3",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\CrashDumps"
+  ],
+  "cleanup_method": "quarantine"
+}

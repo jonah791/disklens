@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重启 Firefox 访问网页后 cache2 目录重新生成；about:cache 页面显示缓存条目。",
+  "references": [
+    "https://support.mozilla.org/en-US/kb/profiles-where-firefox-stores-user-data",
+    "https://support.mozilla.org/en-US/questions/1391075"
+  ],
+  "notes": "Mozilla 支持社区确认磁盘缓存在 %LOCALAPPDATA% 下各配置文件的 cache2 目录；官方 KB 说明 Firefox 使用两个配置位置（漫游存个人数据、本地存缓存）。非正式 KB 逐字文档，故 confidence=medium。若通过 about:config 的 browser.cache.disk.parent_directory 改过位置则不覆盖。",
+  "id": "browser.firefox.cache",
+  "software_id": "mozilla-firefox",
+  "software_name": "Mozilla Firefox",
+  "title": "Firefox 网络缓存（cache2）",
+  "resource_type": "浏览器缓存",
+  "purpose": "Firefox 将磁盘 HTTP 缓存保存在各配置文件的 cache2 目录（位于 %LOCALAPPDATA%，与漫游目录中的书签/密码分开）。",
+  "regenerability": "可重新下载：再次访问网站时重建缓存。",
+  "cleanup_impact": "后续首次加载网站稍慢；不影响书签、密码与扩展。Firefox 运行时会占用缓存文件，需要先完全退出。",
+  "recommended_action": "在 Firefox「设置 → 隐私与安全 → Cookie 和网站数据 → 清除数据」勾选「临时缓存的网页内容」；或退出 Firefox 后清理。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"
+  ],
+  "cleanup_method": "quarantine"
+}

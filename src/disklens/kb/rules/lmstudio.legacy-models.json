@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "启动 LM Studio 检查模型列表仍完整（或清理后可用新目录重新下载）。",
+  "references": [
+    "https://lmstudio.ai/docs/app/advanced/import-model"
+  ],
+  "notes": "旧版 LM Studio 的默认模型目录为 ~/.cache/lm-studio/models（社区实测与历史文档）；现行官方 Import Models 文档只列出 ~/.lmstudio/models，因此该位置可能只是升级后的残留，confidence=medium。",
+  "id": "lmstudio.legacy-models",
+  "software_id": "lm-studio",
+  "software_name": "LM Studio",
+  "title": "LM Studio 旧版模型目录（.cache）",
+  "resource_type": "AI 模型缓存",
+  "purpose": "旧版 LM Studio 使用的模型存放目录（~/.cache/lm-studio/models），升级后可能仍残留旧模型。",
+  "regenerability": "可重新下载（旧版 LM Studio 使用该目录；新版本可能已改用 ~/.lmstudio/models，不再读取这里）。",
+  "cleanup_impact": "若当前仍在使用旧版 LM Studio，清理后模型需重新下载；若已升级到新版，则释放的是旧目录残留副本。",
+  "recommended_action": "先确认 LM Studio 当前版本是否引用此目录（或直接改名验证），再清理。",
+  "risk": "R1",
+  "confidence": "medium",
+  "patterns": [
+    "%USERPROFILE%\\.cache\\lm-studio\\models"
+  ],
+  "cleanup_method": "quarantine"
+}

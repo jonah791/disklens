@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次 cargo build 时 Cargo 自动重新下载 .crate 到 registry/cache 并完成构建。",
+  "references": [
+    "https://doc.rust-lang.org/cargo/guide/cargo-home.html"
+  ],
+  "notes": "Cargo 官方文档：默认 CARGO_HOME 为 $HOME/.cargo（Windows 为 %USERPROFILE%\\.cargo），registry/cache 存放下载的 .crate 文件。若设置了 CARGO_HOME 则不覆盖。",
+  "id": "cargo.registry-cache",
+  "software_id": "rust-cargo",
+  "software_name": "Rust / Cargo",
+  "title": "Cargo 注册表下载缓存",
+  "resource_type": "软件包下载缓存",
+  "purpose": "Cargo 在 CARGO_HOME 的 registry/cache 中保存从 crates.io 等注册表下载的 .crate 压缩包。",
+  "regenerability": "可重新下载：Cargo 会按需重新下载并解包依赖（见 Cargo Book「Clearing the cache」）。",
+  "cleanup_impact": "后续首次构建需要重新下载依赖并解包到 registry/src，构建变慢；不影响源码、Cargo.toml/Cargo.lock 与已编译产物。",
+  "recommended_action": "在无 cargo 构建任务运行时清理，或使用社区工具 cargo-cache 只清理指定部分。",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%USERPROFILE%\\.cargo\\registry\\cache"
+  ],
+  "cleanup_method": "quarantine"
+}

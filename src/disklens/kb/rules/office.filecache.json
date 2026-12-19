@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "在 Office 中打开一个云端文档并确认已保存同步后，资源管理器可看到 OfficeFileCache 目录及其中的数据。",
+  "references": [
+    "https://support.microsoft.com/en-us/office/collab-files/managing-office-document-cache-size"
+  ],
+  "notes": "Microsoft 支持文档给出默认位置 %LOCALAPPDATA%\\Microsoft\\Office\\16.0\\OfficeFileCache（可由组策略修改），并明确警告不要手动或编程删除，可能造成客户端崩溃与不可恢复的数据丢失。因此仅作 R4 信息类展示。",
+  "id": "office.filecache",
+  "software_id": "microsoft-office",
+  "software_name": "Microsoft Office 桌面客户端",
+  "title": "Office 文档缓存（OfficeFileCache）",
+  "resource_type": "办公文档同步缓存",
+  "purpose": "Office 桌面应用访问 SharePoint Online / OneDrive 中的文档时使用的 Office Document Cache，包含最近打开文档的缓存副本与待同步更改。",
+  "regenerability": "部分可再生但存在数据丢失风险：未同步到云端的本地更改可能只存在于该缓存中；Microsoft 官方明确不建议手动或编程删除。",
+  "cleanup_impact": "Microsoft 官方支持文档警告：手动删除该缓存可能导致 Office 客户端崩溃和/或不可恢复的数据丢失。本工具将其列为受保护的用户重要数据，仅统计占用，不提供清理。",
+  "recommended_action": "不要手动删除。如需管理缓存大小，使用 Microsoft 支持文档中的受支持方法（先确认所有文档已在 Office 内同步并关闭）。",
+  "risk": "R4",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\OfficeFileCache"
+  ],
+  "cleanup_method": "informational"
+}

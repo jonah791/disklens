@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+vendor/czkawka/*.exe
+vendor/czkawka/*.zip
+*.db
+*.db-wal
+*.db-shm
+.dsh-*
+_scratch/

@@ -1,0 +1,29 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": [
+    "pnpm",
+    "store",
+    "prune"
+  ],
+  "verify": "再次运行 pnpm install 时 store 按需重新填充，项目依赖可用。",
+  "references": [
+    "https://pnpm.io/settings/store"
+  ],
+  "notes": "pnpm 官方文档：Windows 默认 storeDir 为 ~/AppData/Local/pnpm/store；若设置了 PNPM_HOME 或 store-dir 配置则位置不同。声明字节为整个 store 目录大小，而 native prune 只清理未被引用的包，实际释放可能小于声明值。",
+  "id": "pnpm.store",
+  "software_id": "pnpm",
+  "software_name": "pnpm",
+  "title": "pnpm 内容寻址存储",
+  "resource_type": "软件包下载缓存",
+  "purpose": "pnpm 将下载的包按内容寻址保存在全局 store，并通过硬链接复用到各项目的 node_modules，避免重复占用。",
+  "regenerability": "可重新下载：store 里的包在下次安装时按需重新下载。",
+  "cleanup_impact": "native 适配器执行 pnpm store prune 只移除未被引用的包，通常无影响；若整目录被隔离，依赖该 store 的项目下次安装时需重新下载，已被硬链接到项目中的文件仍然可用（硬链接计数）。",
+  "recommended_action": "pnpm store prune（仅移除未被引用的包）",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\pnpm\\store"
+  ],
+  "cleanup_method": "native_cli"
+}

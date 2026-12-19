@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次触发应用崩溃时 WER 会在该目录重新生成报告目录。",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
+  ],
+  "notes": "用户级 WER 报告位于 %LOCALAPPDATA%\\Microsoft\\Windows\\WER；系统级报告位于 %ProgramData%\\Microsoft\\Windows\\WER（受保护，未纳入规则）。该路径未被 Microsoft 官方文档逐字列出（由社区与实测确认），故 confidence=medium。",
+  "id": "windows.wer",
+  "software_id": "windows-error-reporting",
+  "software_name": "Windows 错误报告（WER）",
+  "title": "Windows 错误报告存档与队列",
+  "resource_type": "错误报告数据",
+  "purpose": "WER 在本机保存的崩溃报告归档（ReportArchive）与待上传队列（ReportQueue），用于问题诊断与向 Microsoft 发送错误报告。",
+  "regenerability": "不可再生：每份报告对应一次已发生的崩溃；新的崩溃会产生新的报告。",
+  "cleanup_impact": "清理后历史崩溃报告不可追溯；若某报告正在排队上传，本次上传会被跳过。不影响系统与应用运行。",
+  "recommended_action": "确认无需向 Microsoft 提交或本地排查这些报告后清理。",
+  "risk": "R3",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportArchive",
+    "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportQueue"
+  ],
+  "cleanup_method": "quarantine"
+}

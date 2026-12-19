@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新启动 Steam 后商店/社区页面正常加载，htmlcache 目录重新生成。",
+  "references": [
+    "https://www.160.com/article/11857.html"
+  ],
+  "notes": "来源为社区排障资料（community），未找到 Valve 官方文档逐字确认该路径，故 confidence=medium。不同 Steam 版本或自定义安装可能把浏览器缓存放在其他位置。",
+  "id": "steam.htmlcache",
+  "software_id": "steam",
+  "software_name": "Steam",
+  "title": "Steam 内置浏览器缓存（htmlcache）",
+  "resource_type": "应用网络缓存",
+  "purpose": "Steam 客户端内置 Chromium 浏览器用于商店/社区页面，其网页缓存与代码缓存位于 %LOCALAPPDATA%\\Steam\\htmlcache。",
+  "regenerability": "可重新下载：再次打开商店/社区页面时重建。",
+  "cleanup_impact": "清理后首次打开商店/社区页稍慢，需要重新加载图片与脚本；不影响已安装游戏、存档与账号本身（登录会话可能需重新验证）。Steam 运行时会锁定缓存文件，需要先完全退出。",
+  "recommended_action": "完全退出 Steam 后清理 htmlcache（或仅清理其中的 Cache / Code Cache 子目录）。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Steam\\htmlcache"
+  ],
+  "cleanup_method": "quarantine"
+}

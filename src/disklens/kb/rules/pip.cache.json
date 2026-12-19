@@ -1,0 +1,31 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": [
+    "{python}",
+    "-m",
+    "pip",
+    "cache",
+    "purge"
+  ],
+  "verify": "再次运行 pip install 时能自动重建缓存（%LOCALAPPDATA%\\pip\\cache 重新出现文件）。",
+  "references": [
+    "https://pip.pypa.io/en/stable/topics/caching/"
+  ],
+  "notes": "pip 官方文档默认路径为 %LocalAppData%\\pip\\Cache（Windows 文件系统不区分大小写）。cleanup_method=native_cli 以便执行层用 native 适配器调用 pip cache purge；适配器不可用或失败时按约定回退隔离。",
+  "id": "pip.cache",
+  "software_id": "python-pip",
+  "software_name": "Python / pip",
+  "title": "pip 下载缓存",
+  "resource_type": "软件包下载缓存",
+  "purpose": "缓存已下载的 wheel/sdist 与 HTTP 响应，加速后续依赖安装。",
+  "regenerability": "可重新下载（受软件源可用性影响）；从源码构建的 wheel 需要重新编译。",
+  "cleanup_impact": "后续首次安装或构建依赖时需要重新下载/编译；不影响已安装的包与虚拟环境。",
+  "recommended_action": "python -m pip cache purge",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\pip\\cache"
+  ],
+  "cleanup_method": "native_cli"
+}

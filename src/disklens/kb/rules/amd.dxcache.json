@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "启动游戏后 %LOCALAPPDATA%\\AMD\\DxCache 重新生成缓存文件。",
+  "references": [
+    "https://id.embark.games/zh-Hant/the-finals/support/faq/187-troubleshooting-stuttering-freezing-issues---pc"
+  ],
+  "notes": "目录来自游戏厂商支持页（排障指引）与玩家实测，AMD 官方未逐字文档化，故 confidence=medium（community）。不同驱动版本还可能使用 GLCache / DxcCache 等目录，本规则只覆盖 DxCache。",
+  "id": "amd.dxcache",
+  "software_id": "amd",
+  "software_name": "AMD 显卡驱动（Radeon）",
+  "title": "AMD DirectX 着色器缓存（DxCache）",
+  "resource_type": "显卡着色器缓存",
+  "purpose": "AMD Radeon 驱动缓存已编译的 DirectX 着色器，减少游戏重复编译。",
+  "regenerability": "可重新生成：下次启动游戏或图形应用时驱动重新编译并写入缓存。",
+  "cleanup_impact": "删除后游戏首次启动或遇到新场景时需要重新编译着色器，可能短暂卡顿；不影响驱动、游戏存档与设置。常用于排查着色器缓存损坏导致的卡顿或画面问题。",
+  "recommended_action": "确认游戏与图形应用已退出后清理。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\AMD\\DxCache"
+  ],
+  "cleanup_method": "quarantine"
+}

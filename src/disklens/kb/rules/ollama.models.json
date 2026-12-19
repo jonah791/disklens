@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次执行 ollama pull <model> 后 models 目录重新出现 blobs/manifests，ollama list 显示该模型。",
+  "references": [
+    "https://docs.ollama.com/faq",
+    "https://docs.ollama.com/windows"
+  ],
+  "notes": "Ollama 官方文档：Windows 上模型默认存储在用户主目录的 .ollama\\models；若通过 OLLAMA_MODELS 环境变量修改则不覆盖。",
+  "id": "ollama.models",
+  "software_id": "ollama",
+  "software_name": "Ollama",
+  "title": "Ollama 本地模型库",
+  "resource_type": "AI 模型缓存",
+  "purpose": "存放通过 ollama pull 下载的本地大语言模型权重与清单（blobs / manifests）。",
+  "regenerability": "可重新下载（再次 ollama pull 同名模型；受 registry 可用性与网络影响）。",
+  "cleanup_impact": "清理后模型需要重新 ollama pull 才能使用（单个模型常为数 GB 至数十 GB）；不影响 Ollama 程序本身，但通过 Modelfile 引用被清理基础模型的自定义模型也需要先重新拉取基础模型。",
+  "recommended_action": "优先使用 ollama rm <model> 逐个删除不用的模型；整库清理前确认没有正在使用或自定义的模型依赖。",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%USERPROFILE%\\.ollama\\models"
+  ],
+  "cleanup_method": "quarantine"
+}

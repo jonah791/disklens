@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次调用 torch.hub.load 时 hub 目录重新下载权重并成功加载。",
+  "references": [
+    "https://docs.pytorch.org/docs/stable/hub.html"
+  ],
+  "notes": "torch.hub 文档：默认使用 TORCH_HOME（默认 ~/.cache/torch），Hub 目录位于 $TORCH_HOME/hub；若设置了 TORCH_HOME 则不覆盖。",
+  "id": "torch.hub",
+  "software_id": "pytorch",
+  "software_name": "PyTorch",
+  "title": "PyTorch Hub 模型缓存",
+  "resource_type": "AI 模型缓存",
+  "purpose": "torch.hub 缓存的预训练模型权重、下载的仓库与检查点。",
+  "regenerability": "可重新下载（受下载源与网络可用性影响）。",
+  "cleanup_impact": "再次调用 torch.hub.load 时需要重新下载对应权重（可能数百 MB 至数 GB）；不影响已安装的 PyTorch 与本地训练代码。",
+  "recommended_action": "确认不再需要这些预训练权重后清理；可先确认 TORCH_HOME 是否被修改。",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%USERPROFILE%\\.cache\\torch\\hub"
+  ],
+  "cleanup_method": "quarantine"
+}

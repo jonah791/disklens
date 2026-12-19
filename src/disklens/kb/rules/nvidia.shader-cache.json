@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "启动游戏或图形应用后 %LOCALAPPDATA%\\NVIDIA\\DXCache（或 GLCache）重新出现缓存文件。",
+  "references": [
+    "https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files"
+  ],
+  "notes": "NVIDIA 官方支持文章确认着色器缓存删除后可自动重建；具体目录 %LOCALAPPDATA%\\NVIDIA\\DXCache 与 GLCache 为社区/实测确认，官方文章正文未逐字列出（抓取时被 403 限制），故 confidence=medium。不同驱动版本也可能使用 NVIDIA Corporation\\NV_Cache，不在本规则内。",
+  "id": "nvidia.shader-cache",
+  "software_id": "nvidia",
+  "software_name": "NVIDIA 显卡驱动",
+  "title": "NVIDIA DirectX / OpenGL 着色器缓存",
+  "resource_type": "显卡着色器缓存",
+  "purpose": "NVIDIA 驱动缓存已编译的 DirectX 着色器（DXCache）与 OpenGL 着色器（GLCache），减少游戏与图形应用的重复编译。",
+  "regenerability": "可重新生成：NVIDIA 官方支持文章说明删除后着色器缓存会在下次启动应用/游戏时自动重建。",
+  "cleanup_impact": "删除后游戏或图形应用首次启动、首次遇到新场景时可能重新编译着色器，出现短暂卡顿或加载变慢；不影响驱动、游戏存档与设置。缓存损坏时清理可解决启动崩溃或画面异常。",
+  "recommended_action": "退出游戏与图形应用后清理（或在 NVIDIA App 的着色器缓存设置中调整大小）。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+    "%LOCALAPPDATA%\\NVIDIA\\GLCache"
+  ],
+  "cleanup_method": "quarantine"
+}

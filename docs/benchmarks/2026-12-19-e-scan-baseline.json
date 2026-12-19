@@ -1,0 +1,13 @@
+{
+  "exe": "E:\\alice\\projects\\disklens\\dist\\DiskLens\\disklens-cli.exe",
+  "root": "E:\\",
+  "exit_code": 0,
+  "elapsed_s": 437.84,
+  "peak_ws_mb": 342.8,
+  "avg_ws_mb": 221.8,
+  "samples": 856,
+  "db_bytes": 1293479936,
+  "wal_bytes": 0,
+  "stdout": "{\r\n  \"snapshot_id\": 1,\r\n  \"files\": 2736700,\r\n  \"dirs\": 333684,\r\n  \"logical_bytes\": 840383576475,\r\n  \"unique_bytes\": 815969710881,\r\n  \"errors\": 3,\r\n  \"duration_s\": 437.0817095999955,\r\n  \"status\": \"complete\"\r\n}",
+  "stderr_tail": "(truncated: 1-second progress lines)"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新启动 Edge 打开网页后，Cache 目录重新出现缓存文件，网页显示正常。",
+  "references": [
+    "https://learn.microsoft.com/en-us/answers/questions/2374925/cache-control"
+  ],
+  "notes": "\\*\\Cache 覆盖 Default 与 Profile N 等各配置文件。路径由 Microsoft Q&A 采纳答复佐证，未见 Microsoft 正式文档逐字列出，故 confidence=medium。若通过策略把缓存目录改到别处则不覆盖。",
+  "id": "browser.edge.cache",
+  "software_id": "microsoft-edge",
+  "software_name": "Microsoft Edge",
+  "title": "Edge 浏览器缓存",
+  "resource_type": "浏览器缓存",
+  "purpose": "按浏览器配置文件缓存网页图片、脚本、样式等，加速再次打开同一网站。",
+  "regenerability": "可重新下载：再次访问网站时自动重建缓存。",
+  "cleanup_impact": "后续浏览时部分网站首次加载变慢；不影响收藏夹、密码、扩展与登录状态（它们不在 Cache 目录）。Edge 运行时会锁定缓存文件，需要先完全退出。",
+  "recommended_action": "在 Edge「设置 → 隐私、搜索和服务 → 清除浏览数据」勾选缓存；或完全退出 Edge 后清理。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache"
+  ],
+  "cleanup_method": "quarantine"
+}

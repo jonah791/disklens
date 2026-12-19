@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次运行 yarn install 后缓存目录重新生成 v6 子目录与包文件。",
+  "references": [
+    "https://classic.yarnpkg.com/lang/en/docs/cli/cache/"
+  ],
+  "notes": "Yarn Classic 官方文档说明缓存在用户目录的全局缓存并可用 yarn cache dir 查询，但未逐字给出 Windows 路径；%LOCALAPPDATA%\\Yarn\\Cache 是 Yarn 1 在 Windows 上的默认位置（社区与实测），故 confidence=medium。若用 yarn config set cache-folder 或 YARN_CACHE_FOLDER 自定义则不覆盖。",
+  "id": "yarn.cache",
+  "software_id": "yarn-classic",
+  "software_name": "Yarn（Classic）",
+  "title": "Yarn 全局包缓存",
+  "resource_type": "软件包下载缓存",
+  "purpose": "Yarn 1（Classic）将下载的 npm 包缓存在全局目录，加速离线安装与重复安装。",
+  "regenerability": "可重新下载（受 npm 注册表可用性影响）；Yarn 2+ 默认改为项目内 .yarn/cache，不在本规则范围。",
+  "cleanup_impact": "后续 yarn install 首次需要重新下载依赖；不影响已安装的 node_modules。",
+  "recommended_action": "yarn cache clean（可先用 yarn cache dir 确认路径）",
+  "risk": "R1",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Yarn\\Cache"
+  ],
+  "cleanup_method": "quarantine"
+}

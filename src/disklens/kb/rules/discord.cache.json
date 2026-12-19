@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新启动 Discord 并浏览频道后 Cache 目录重新生成，图片能正常加载。",
+  "references": [
+    "https://hacktricks.wiki/en/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/discord-cache-forensics.html"
+  ],
+  "notes": "Discord 使用 Electron，默认用户数据目录为 %APPDATA%\\discord，磁盘缓存在其 Cache\\Cache_Data 下；路径来自 Electron 取证资料（社区），Discord 官方未逐字文档化，故 confidence=medium。测试版（discordptb / discordcanary）目录名不同，不在本规则内。",
+  "id": "discord.cache",
+  "software_id": "discord",
+  "software_name": "Discord",
+  "title": "Discord 桌面客户端缓存",
+  "resource_type": "应用网络缓存",
+  "purpose": "Electron 版 Discord 桌面客户端在 %APPDATA%\\discord\\Cache 中缓存图片、表情与媒体等网络资源。",
+  "regenerability": "可重新下载：再次浏览频道与服务器时重建缓存。",
+  "cleanup_impact": "清理后首次加载聊天图片/表情稍慢，不影响聊天记录与账号登录（它们存放在其他目录）。Discord 运行时会锁定缓存文件，需要先完全退出。",
+  "recommended_action": "完全退出 Discord（托盘右键退出）后清理。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%APPDATA%\\discord\\Cache"
+  ],
+  "cleanup_method": "quarantine"
+}

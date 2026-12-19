@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新打开含图片的文件夹，缩略图能正常显示并重新出现 thumbcache_*.db。",
+  "references": [
+    "https://learn.microsoft.com/zh-cn/answers/questions/4082046/windows10"
+  ],
+  "notes": "路径与文件名来自 Microsoft Q&A 社区答复与系统实测，Microsoft 官方文档未逐字列出，故 confidence=medium。只匹配 thumbcache_*.db，不含同目录的 iconcache_*.db。",
+  "id": "windows.thumbnails",
+  "software_id": "windows-explorer",
+  "software_name": "Windows 资源管理器",
+  "title": "缩略图缓存（thumbcache）",
+  "resource_type": "缩略图缓存",
+  "purpose": "资源管理器为图片、视频与文档预生成的缩略图数据库（thumbcache_*.db），加快文件夹预览显示。",
+  "regenerability": "可重新生成：再次浏览文件夹时资源管理器按需重建缩略图数据库。",
+  "cleanup_impact": "首次重新浏览文件夹时缩略图生成稍慢；不影响原文件。资源管理器正在运行时部分 *.db 被占用，隔离可能失败。",
+  "recommended_action": "关闭所有资源管理器窗口后清理，或使用系统「磁盘清理」中的缩略图项。",
+  "risk": "R0",
+  "confidence": "medium",
+  "patterns": [
+    "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db"
+  ],
+  "cleanup_method": "quarantine"
+}

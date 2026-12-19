@@ -1,0 +1,26 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "再次运行 huggingface_hub 的 snapshot_download / from_pretrained 时能自动重新下载，或本地缓存已按预期清空。",
+  "references": [
+    "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+    "https://huggingface.co/docs/huggingface_hub/guides/manage-cache"
+  ],
+  "notes": "官方环境变量文档：HF_HOME 默认 ~/.cache/huggingface，HF_HUB_CACHE 默认 $HF_HOME/hub（Windows 的 ~ 为 %USERPROFILE%）；若设置了 HF_HOME 或 HF_HUB_CACHE 则不覆盖。",
+  "id": "huggingface.hub",
+  "software_id": "huggingface-hub",
+  "software_name": "Hugging Face Hub",
+  "title": "Hugging Face 模型与数据集缓存",
+  "resource_type": "AI 模型缓存",
+  "purpose": "huggingface_hub 缓存的模型、数据集与 Space 快照及 blob 文件，避免重复下载。",
+  "regenerability": "可重新下载（受网络与 Hub 可用性影响；私有或已删除的仓库可能无法再次获取）。",
+  "cleanup_impact": "被清理的模型/数据集再次使用时会重新下载（可能数 GB 到数十 GB，受网速与配额影响）；不影响已保存到其他位置的本地权重副本与训练代码。",
+  "recommended_action": "确认不再需要离线使用这些模型后清理；或用 huggingface-cli delete-cache 选择性删除。",
+  "risk": "R1",
+  "confidence": "high",
+  "patterns": [
+    "%USERPROFILE%\\.cache\\huggingface\\hub"
+  ],
+  "cleanup_method": "quarantine"
+}

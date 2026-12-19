@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "重新打开应用或安装软件时临时文件会被自动重新生成；资源管理器可正常进入该目录。",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w"
+  ],
+  "notes": "该目录是 Windows 用户默认的 TEMP 位置（GetTempPath2 依次读取 TMP、TEMP、USERPROFILE）。若用户通过 TEMP/TMP 环境变量把临时目录改到别处，此规则只覆盖默认位置。",
+  "id": "windows.temp",
+  "software_id": "windows",
+  "software_name": "Microsoft Windows",
+  "title": "用户临时文件（Temp）",
+  "resource_type": "系统临时文件",
+  "purpose": "应用程序与系统组件存放临时文件、安装中间产物与运行期缓存的工作目录（Windows 用户默认的 TEMP 位置是 %LOCALAPPDATA%\\Temp）。",
+  "regenerability": "临时文件由程序按需重建；正在运行的安装程序、解压任务或仍被进程打开的文件可能依赖其中的当前内容。",
+  "cleanup_impact": "正在被占用的文件无法移走（隔离时该项记为失败并保留）；不影响已安装程序。部分安装程序在清理后需要重新下载或重新生成临时文件。",
+  "recommended_action": "关闭占用文件的程序后清理；优先使用系统「存储感知 / 磁盘清理」的临时文件项。",
+  "risk": "R0",
+  "confidence": "high",
+  "patterns": [
+    "%LOCALAPPDATA%\\Temp"
+  ],
+  "cleanup_method": "quarantine"
+}

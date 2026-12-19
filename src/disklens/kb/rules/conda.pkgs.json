@@ -1,0 +1,25 @@
+{
+  "schema": "disklens.rule/v1",
+  "auto_clean": false,
+  "native_command": null,
+  "verify": "在任一已安装环境中运行 conda list 并导入一个包确认可用；再次安装包时 pkgs 会重新下载解压。",
+  "references": [
+    "https://docs.conda.io/projects/conda/en/latest/commands/clean.html"
+  ],
+  "notes": "该路径是 conda 在用户主目录下的默认包缓存（~/.conda/pkgs）；若 conda 安装在别处，包缓存通常位于安装目录的 pkgs 子目录（如 Anaconda3\\pkgs），不在本规则内。Conda 官方未在单一文档中逐字给出 %USERPROFILE%\\.conda\\pkgs，故 confidence=medium。",
+  "id": "conda.pkgs",
+  "software_id": "conda",
+  "software_name": "Conda（Anaconda / Miniconda）",
+  "title": "Conda 包缓存（pkgs）",
+  "resource_type": "软件包下载缓存",
+  "purpose": "Conda 解压并缓存下载的包与压缩包；使用硬链接（部分安装方式为符号链接）把包文件链接进各环境。",
+  "regenerability": "可重新下载（受 conda 频道可用性影响）。",
+  "cleanup_impact": "推荐用 conda clean --packages 只删除未被任何环境引用的包。整目录清理对硬链接环境无影响，但可能破坏使用符号链接链接到包缓存的环境，导致其 import 失败；清理前请确认没有环境以符号链接方式引用 pkgs。",
+  "recommended_action": "conda clean --packages --tarballs（优先使用官方清理命令，而不是手工删除整个目录）",
+  "risk": "R1",
+  "confidence": "medium",
+  "patterns": [
+    "%USERPROFILE%\\.conda\\pkgs"
+  ],
+  "cleanup_method": "quarantine"
+}
