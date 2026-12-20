@@ -46,12 +46,17 @@ pwsh -File scripts\smoke_built.ps1            # 成品黑盒冒烟（隔离临�
 - `disklens --json` 的进度/错误走 stderr，JSON 只走 stdout；`plan` 文本表格里长候选 ID 可能截断，脚本用 `--json` 取。
 - 界面离屏验证需要字体目录：`QT_QPA_FONTDIR=C:\Windows\Fonts`，否则字形是方块（仅 offscreen 现象）。
 - 其他会话可能正在用 web 宿主；本项目完全独立，不需要也不应该重启任何宿主服务。
+- **`_subtree_stats` 不能改回 `substr(...)=prefix` 或单条 `OR` 查询**（v1.0.1 实测）：307 万行 E: 快照上每条 claim 25 秒；SQLite 对 `OR` 还会选 `idx_entries_snap_charge` 全扫。必须是「精确行 + 前缀范围两查」（`matcher.py`）。改完用真实快照跑一次 `software 1`：应 <1 秒。
+- **内置 28 条规则默认只展开到用户目录（本机 C:）**：扫 E:/D: 默认 `software`/`plan` 命中 0 条（不是坏了）。要给 E: 清自定义缓存，用 `rules import` 导入用户规则包（本机用户规则落在 `%LOCALAPPDATA%\DiskLens\kb\user-rules`，不入仓库）。
+- **便携版放 `E:\alice\_tmp\` 下运行会被本机安全策略拒绝写 `%TEMP%`/用户目录**（`PermissionError`/`unable to open database file`）；放 `dist\`、项目目录或常规解压目录即可。
 
-## 当前状态（2026-12-19 深夜）
+## 当前状态（2026-12-20 中午）
 
-- 版本 1.0.0；247 条测试通过（约 18 秒）。成品冒烟 23/23；E: 整盘基准（最终版热缓存）217 秒 / 峰值工作集 911.8 MB / 库 1.29 GB；初版 437.8 秒。全部读数、保留与未验证边界见 [docs/acceptance.md](docs/acceptance.md)，原始摘要在 `docs/benchmarks/`。
+- 版本 **1.0.1**；249 条测试通过（约 25 秒）；成品冒烟 23/23；v1.0.0 的 E: 整盘基准（热缓存）217 秒 / 峰值工作集 911.8 MB / 库 1.29 GB；初版 437.8 秒。全部读数、保留与未验证边界见 [docs/acceptance.md](docs/acceptance.md)，原始摘要在 `docs/benchmarks/`。
+- **2026-12-20 真机清理试验**（在真实默认数据目录 `%LOCALAPPDATA%\DiskLens` 上，不是临时隔离）：快照 #1 扫描 E: 2,738,378 文件/334,039 目录（本次 515.4 秒，DB 在 C:）；因内置规则不命中 E:，导入 4 条用户规则（`disklens-e.dsh-heap` / `.tmp-voice` / `.tmp-android-avd` / `.tmp-flutter-build`）。操作 #1 隔离 `alice/.tmp/passbook-build` 后 `ops restore` 验证 13,251 文件回原处；操作 #2 隔离 7 项（planned 45,558,220,238 B，`freed_measured` 45,607,387,136 B）并 `ops purge 2` 永久清除（62,355 文件，逻辑合计 48,699,869,419 B，实际 E: 空闲 199.25→244.84 GB）。详见 `docs/acceptance.md §8`。**不要把真实数据目录当测试夹具乱删**；该用户规则包暂留用于 E: 后续维护。
 - 扫描性能要点：SQLite 默认 2 MB 页缓存会被 4 个二级索引的随机写打爆；`core/scan.py` 扫描期间临时设 `PRAGMA cache_size=-524288`（512 MB）并把批大小提到 10,000 行，结束后恢复。再调优前先看 `docs/benchmarks/` 的两个对照。
-- 已完成 v0.1 盘清 → v1.0.0 的全部规划功能；未做且不假装做了的：USN 增量索引、Everything 适配、定时/自动清理、安装包签名与自动更新。
+- v1.0.1 修复两处真机试验暴露的问题：规则子树统计走索引（`software 1` >120 秒 → 0.79 秒）；目录内硬链接在 `path_bytes` 只计一次（原先 `executed_bytes` 比 `planned_bytes` 多 3.14 GB）。历史操作 #2 台账保留旧口径值不改写。
+- 已完成 v0.1 盘清 → v1.0.1 的全部规划功能；未做且不假装做了的：USN 增量索引、Everything 适配、定时/自动清理、安装包签名与自动更新、大盘深层 `tree` 性能。
 
 ## 这个文件是怎么长大的
 

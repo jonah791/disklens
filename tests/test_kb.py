@@ -475,6 +475,27 @@ def test_match_rules_missing_snapshot_raises(store):
         matcher.match_rules(store, 99999, [])
 
 
+def test_subtree_stats_index_range_boundaries(store):
+    """Exact path + descendants only; prefix-sharing siblings must not leak in."""
+    sid = make_snapshot(store, "C:/root")
+    for rel, is_dir, charge in [
+        ("Cache", True, 300),
+        ("Cache/a.bin", False, 100),
+        ("Cache/sub", True, 200),
+        ("Cache/sub/b.bin", False, 200),
+        ("Cache2", True, 700),
+        ("Cache2/x.bin", False, 700),
+        ("Cache-x", True, 900),
+        ("Cache-x/x.bin", False, 900),
+    ]:
+        insert_entry(store, sid, rel, is_dir=is_dir, logical=0 if is_dir else charge, charge=charge)
+    assert matcher._subtree_stats(store, sid, "Cache") == (300, 2)
+    assert matcher._subtree_stats(store, sid, "Cache/sub") == (200, 1)
+    assert matcher._subtree_stats(store, sid, "Cache/a.bin") == (100, 1)
+    assert matcher._subtree_stats(store, sid, "Cache2") == (700, 1)
+    assert matcher._subtree_stats(store, sid, "Missing") == (0, 0)
+
+
 def test_match_rules_replaces_stale_claims_and_dedupes_equal_paths(store, tmp_path, monkeypatch):
     root = tmp_path / "root"
     cache = root / "Cache"

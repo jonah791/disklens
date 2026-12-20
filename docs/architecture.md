@@ -350,7 +350,7 @@ disklens gui         # 启动界面
 - 子智能体的每个模块必须有 `tests/test_<module>.py`，且 `pytest -q` 全绿。
 - 不使用真实用户目录做破坏性测试；测试全部在 `tmp_path` 下。真实盘扫描仅允许只读。
 
-## 6. 实现回写：与初稿契约的差异（v1.0.0 实况）
+## 6. 实现回写：与初稿契约的差异（v1.0.0–v1.0.1 实况）
 
 > 上面 §1–§5 是开工时的契约初稿。实现和真机实测暴露了几处必须修订的地方；**以本节为准**，正文对应位置将在下次大改时合并。每一条都对应代码与测试，不是设想。
 
@@ -385,6 +385,7 @@ disklens gui         # 启动界面
 
 - **matcher SQL 只累加文件行**：`SUM(CASE WHEN is_dir=0 THEN charge_bytes ELSE 0 END)` 为 bytes，`SUM(CASE WHEN is_dir=0 THEN 1 ELSE 0 END)` 为 file_count。原因：目录行已是子树和，再 SUM 会逐层多计。嵌套父项扣除子项时 bytes 与 file_count 都扣。
 - **内置规则 28 条**（不是初稿举例的含 Windows Update 版本）：Windows 5（temp / thumbnails / inetcache / crashdumps / wer）、浏览器 3、开发缓存 8（pip/uv/npm/pnpm 为 `native_cli`，其余 quarantine）、AI 5、即时通信 2（discord quarantine、wechat.files R4 informational）、游戏 1、创作 1、驱动 2、办公 1（office.filecache R4 informational）。**Windows Update 下载缓存因位于 `%WINDIR%` 之下被安全约束排除，未收录。** OfficeFileCache 因微软官方警告手删可致客户端崩溃/数据不可恢复而降为 R4 信息类。
+- **`_subtree_stats` 必须走 `(snapshot_id, rel_path)` 索引**（v1.0.1）：精确行与后代范围分两条 SQL 查询。不要在同一个 `WHERE` 里用 `OR` 合并（SQLite 3.50.4 实测会改走 `idx_entries_snap_charge(snapshot_id)` 全快照扫描）；也不要用 `substr(rel_path,1,?)=?`（307 万行快照每条 claim 约 25 秒）。范围上界用 `rel + "0"`（因 `"/" < "0"`），实测 49k 文件子树 0.05 秒。回归测试：`tests/test_kb.py::test_subtree_stats_index_range_boundaries`。
 - pip/uv/npm/pnpm 的 `cleanup_method="native_cli"`（初稿示例写 quarantine 是为了让执行层白名单适配器真正激活；`native_command` 仅展示，执行器按规则 id 走 `execute/native.py` 白名单）。
 - `RuleStore.import_pack`：先全量校验，失败抛 `RulePackError(ValueError)`（`.errors` 列出全部问题，含包内重复 id）；**总是**写导入前备份（用户规则为空也写空基线，`version_id` 形如 `YYYYMMDD-HHMMSS-NNN`，永不为 None）。备份文件结构 `{"version_id","created_at","rules":[当前用户规则原始 dict]}`；`rollback` 先完整校验备份再整体替换用户规则目录，不新增备份（版本数不变）。`export_pack` = `{"schema":"disklens.rulepack/v1","rules":[生效规则（内置+用户覆盖）]}`。`history.jsonl` 每次 import/rollback 一行（time、action、rules、version_id、detail）。损坏的备份或用户规则文件响亮报错，不静默跳过。
 - `validate_rule` 在初稿安全清单之外还拒绝：用户 Shell 目录根（Documents/Desktop/Pictures/Videos/Music/Downloads 与 OneDrive 对应目录）作为清理根、它们的上级（`C:\Users`、`AppData`）、`ProgramData` 根、UNC 根、设备命名空间路径、展开后非绝对路径或含 `..` 逃逸；`%WINDIR%` 恒拒。
@@ -408,6 +409,7 @@ disklens gui         # 启动界面
 - purge：首次按 `status=="done"` 条目累计 `freed_bytes`/`files`，`rmtree` 隔离 files 目录后写 `purged_at`（entries 保留）；再次 purge 返回 `{freed_bytes:0, files:0, error:None}`；purge 后 restore 报 `"quarantine was purged; ..."`。`ops.purge_quarantine` 返回 quarantine dict（含 `error` 键），并把事件追加进 operation `summary["purges"]`、首次成功写 `summary["purged"]`；restore 成功追加 `summary["restores"]`。操作表其余列不动。
 - 隔离细节：首次 `quarantine_paths` 即写初始 manifest（即使全失败 entries 为空）；失败项不进 manifest；目录体积只统计普通文件（lstat，不跟嵌套符号链接）；隔离文件名做非法字符替换与 >150 字符截断（正常即 `<n>__<basename>`）；返回项同时含 `size` 与 `bytes`、`stored_rel`。移动 `os.replace`，跨卷失败回退；跨卷删除源阶段部分失败时可能留下未入 manifest 的隔离副本（只在异常路径出现，fail-loud 记录，不自动清理）。
 - executor：`mode` 非法直接 `ValueError` 且不建 op；未知 candidate method 逐路径记 `skipped`，不调用任何文件操作；`summary` 含 `candidates`/`by_candidate`/`note`/`notes`；`note` 固定说明 freed_measured 是真实卷空闲差、同卷隔离≈0；意外异常尽力把 op 收尾为 `failed` 写 `summary.error` 后重抛；`freed_measured` 只用前后都测成功的卷求和后 `max(0, …)`；native 不可用/失败回退 quarantine 时 item 可 `done` 但 `error` 记 `"native adapter unavailable; fell back to quarantine"` 或 `"native failed: …; fell back to quarantine"`，成功时 `summary.by_candidate[].fallback=true`。
+- `path_bytes` 对目录内硬链接去重（v1.0.1）：同一 `(st_dev, st_ino)` 的后续链接记 0，使隔离目录时 `executed_bytes` 与规划侧的 `charge_bytes` 同口径。注意这是**单个候选路径内**去重：若同一物理文件被拆成多个候选，各自仍会算一次（规划侧则由扫描顺序决定归属）。`quarantine.manifest.entries[].size` 仍是逻辑大小（隔离搬运的字节数），`purge` 的 `freed_bytes` 也按逻辑字节汇总，不等于卷空闲差。
 - trash：额外拒绝空路径、不存在、盘符根、symlink/junction（返回 failed 不抛异常）；不做按名字（System/Windows）的特殊判断；`SHFileOperationW` 受 MAX_PATH 260 限制，更长路径返回 failed。
 - native：`DISKLENS_NATIVE_DRYRUN` 非空即不执行，返回 `ok:false, exit_code:-1`；`adapter_available` 只判「id 在白名单且可执行文件可解析」，不代表子命令一定可用；白名单表只有 pip.cache/uv.cache/npm.cache/pnpm.store 四条。
 - `verify_ok` 是结果镜像（done→1），不是独立内容级校验；回收站/删除的 done 另做「路径确已消失」检查。
@@ -416,5 +418,5 @@ disklens gui         # 启动界面
 
 - CLI 实际命令树见 `disklens --help` 与 README；`apply --mode` 还接受 `native_cli`；`rules export --out FILE --json` 返回 `{"out","count"}`，无 `--out` 时打印整包；`rules validate` 额外检查包内重复 id。退出码：0 成功；1 业务错误/校验失败/操作非 done/restore 有失败；2 参数错误、未知候选 ID、非 tty 未 `--yes`、`target-gb` 换算 ≤0；130 Ctrl-C。`ops restart/purge` 的 JSON 返回由 ops 函数给出。
 - UI 实际：8 页类在 `ui/pages.py`（约 3600 行），自绘 `TreemapWidget` 在 `ui/widgets.py`；`MainWindow` 在 `ui/app.py`。后台线程：`ScanWorker`、`DupesWorker`、`ExecuteWorker`、`RestoreWorker`、`PurgeWorker`、`PlanWorker`（各自线程内持有独立 `Store` 连接）。软件资源页的规则匹配在主线程同步执行；恢复/永久清除不提供取消。offscreen 冒烟在 `tests/test_ui_smoke.py`（字体目录可用 `QT_QPA_FONTDIR=C:\Windows\Fonts`）。
-- 打包：新增 `packaging/entry_gui.py`、`packaging/entry_cli.py`、`packaging/disklens.spec`（PyInstaller onedir，一个 COLLECT 里两个 EXE：窗口 `DiskLens.exe` 与控制台 `disklens-cli.exe`，共享 `_internal`；规则 JSON 与 `vendor/czkawka/czkawka_cli.exe` 随包）。`scripts/build.ps1` 负责构建、补文档、压缩 `dist\DiskLens-v<version>-win-x64.zip`；`scripts/smoke_built.ps1` 对成品做隔离临时目录黑盒冒烟（含 offscreen 启动 GUI）。构建产物 `dist/`、`build/` 不入 git；`vendor/czkawka/*.exe` 不入 git（`scripts/fetch_engines.py` 下载校验）。版本号 1.0.0（`src/disklens/__init__.py` 为单一真源，pyproject 同步）。
+- 打包：新增 `packaging/entry_gui.py`、`packaging/entry_cli.py`、`packaging/disklens.spec`（PyInstaller onedir，一个 COLLECT 里两个 EXE：窗口 `DiskLens.exe` 与控制台 `disklens-cli.exe`，共享 `_internal`；规则 JSON 与 `vendor/czkawka/czkawka_cli.exe` 随包）。`scripts/build.ps1` 负责构建、补文档、压缩 `dist\DiskLens-v<version>-win-x64.zip`；`scripts/smoke_built.ps1` 对成品做隔离临时目录黑盒冒烟（含 offscreen 启动 GUI）。构建产物 `dist/`、`build/` 不入 git；`vendor/czkawka/*.exe` 不入 git（`scripts/fetch_engines.py` 下载校验）。版本号 1.0.1（`src/disklens/__init__.py` 为单一真源，pyproject 同步）。
 - 原「安装包 ≤30 MB」指标正式放弃：PySide6 + Python 运行时目录式分发约 147 MB（实测见 docs/acceptance.md）。

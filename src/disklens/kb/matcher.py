@@ -49,16 +49,39 @@ def _subtree_stats(store: Any, snapshot_id: int, rel: str) -> tuple[int, int]:
     Only file rows contribute ``charge_bytes`` (directory charge_bytes is the
     subtree total already).  ``file_count`` matches the contract:
     ``COUNT(is_dir=0)`` over the subtree.
+
+    Use two index lookups on ``(snapshot_id, rel_path)`` instead of
+    ``substr(rel_path, 1, n) = prefix``: on a whole-volume snapshot (millions
+    of rows) the function predicate forced a full scan per claim (measured
+    25 s each on a 3.07M-row E: snapshot).  Keep the exact row and the
+    descendant range as separate statements: an ``OR`` made SQLite fall back
+    to ``idx_entries_snap_charge(snapshot_id)`` with no rel_path bound.
+    ``prefix`` is ``rel + "/"``; ``rel + "0"`` is an exclusive upper bound
+    because every string starting with ``rel + "/"`` sorts before it
+    ("/" < "0").  Measured 0.05 s for a 49k-file subtree after the change.
     """
-    row = store.conn.execute(
+    prefix = rel + "/"
+    upper = rel + "0"
+    conn = store.conn
+    exact = conn.execute(
         "SELECT COALESCE(SUM(CASE WHEN is_dir=0 THEN charge_bytes ELSE 0 END),0) AS b, "
         "COALESCE(SUM(CASE WHEN is_dir=0 THEN 1 ELSE 0 END),0) AS c "
-        "FROM entries WHERE snapshot_id=? AND (rel_path=? OR substr(rel_path,1,?)=?)",
-        (snapshot_id, rel, len(rel) + 1, rel + "/"),
+        "FROM entries WHERE snapshot_id=? AND rel_path=?",
+        (snapshot_id, rel),
     ).fetchone()
-    if row is None:
-        return 0, 0
-    return int(row[0] or 0), int(row[1] or 0)
+    descendants = conn.execute(
+        "SELECT COALESCE(SUM(CASE WHEN is_dir=0 THEN charge_bytes ELSE 0 END),0) AS b, "
+        "COALESCE(SUM(CASE WHEN is_dir=0 THEN 1 ELSE 0 END),0) AS c "
+        "FROM entries WHERE snapshot_id=? AND rel_path>=? AND rel_path<?",
+        (snapshot_id, prefix, upper),
+    ).fetchone()
+    bytes_total = (int(exact[0] or 0) if exact else 0) + (
+        int(descendants[0] or 0) if descendants else 0
+    )
+    count_total = (int(exact[1] or 0) if exact else 0) + (
+        int(descendants[1] or 0) if descendants else 0
+    )
+    return bytes_total, count_total
 
 
 def _ancestor_prefixes(rel: str):

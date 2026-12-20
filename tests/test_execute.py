@@ -857,3 +857,12 @@ def test_path_bytes_counts_files_and_dirs(tmp_path):
     assert path_bytes(str(tmp_path / "payload")) == total
     assert path_bytes(str(tmp_path / "missing")) == 0
     assert guards.is_protected_path(str(f)) == (False, "")
+
+
+def test_path_bytes_counts_hardlinked_content_once_in_dir(tmp_path):
+    d = tmp_path / "hardlinked"
+    d.mkdir()
+    original = d / "a.bin"
+    original.write_bytes(b"A" * 100)
+    os.link(original, d / "alias.bin")
+    assert path_bytes(str(d)) == 100
