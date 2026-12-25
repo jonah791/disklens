@@ -275,4 +275,4 @@ v1.0.1 是完整可用的稳定版；下面这些是**已知的**边界，不藏
 
 ## 许可证
 
-DiskLens 自身代码以 [MIT License](LICENSE) 发布。第三方组件见 [THIRD-PARTY.md](THIRD-PARTY.md)：Czkawka（MIT）、PySide6 / Qt（LGPL-3.0）、Python（PSF）、SQLite（公共领域）。
+DiskLens 自身代码以 [PolyForm Noncommercial License 1.0.0](LICENSE) 发布（仅限非商业用途）。第三方组件见 [THIRD-PARTY.md](THIRD-PARTY.md)：Czkawka（MIT）、PySide6 / Qt（LGPL-3.0）、Python（PSF）、SQLite（公共领域）。
